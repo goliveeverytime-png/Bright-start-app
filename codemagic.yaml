@@ -7,7 +7,7 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      java: 17
+      java: 21
     scripts:
       - name: Get Flutter packages
         script: |
