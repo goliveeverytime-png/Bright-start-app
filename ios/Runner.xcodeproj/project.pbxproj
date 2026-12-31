@@ -1,0 +1,25 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 54;
+ objects = {
+  A00000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1500;}; buildConfigurationList = A00000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A00000000000000000000003; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000005,);};
+  A00000000000000000000003 = {isa = PBXGroup; children = (A00000000000000000000006, A00000000000000000000007, A00000000000000000000004,); sourceTree = "<group>";};
+  A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000008,); name = Products; sourceTree = "<group>";};
+  A00000000000000000000006 = {isa = PBXGroup; children = (A00000000000000000000009, A0000000000000000000000A,); path = Runner; sourceTree = "<group>";};
+  A00000000000000000000007 = {isa = PBXGroup; children = (A0000000000000000000000B,); path = Flutter; sourceTree = "<group>";};
+  A00000000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A00000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>";};
+  A0000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A0000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>";};
+  A00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000000C; buildPhases = (A0000000000000000000000D, A0000000000000000000000E,); buildRules = (); dependencies = (); name = Runner; productName = Runner; productReference = A00000000000000000000008; productType = "com.apple.product-type.application";};
+  A0000000000000000000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A0000000000000000000000E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000F, A00000000000000000000010,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A0000000000000000000000C = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000F, A00000000000000000000010,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A0000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.brightstar.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; INFOPLIST_FILE = Runner/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 12.0;}; name = Debug;};
+  A00000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.brightstar.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; INFOPLIST_FILE = Runner/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 12.0;}; name = Release;};
+ };
+ rootObject = A00000000000000000000001;
+}
