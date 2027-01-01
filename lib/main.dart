@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'providers/app_provider.dart';
@@ -19,6 +20,7 @@ const gold = Color(0xFFE8D5A3);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try { await Firebase.initializeApp(); } catch(e) { print("Firebase error: $e"); }
   final provider = AppProvider();
   await provider.loadSaved();
   runApp(ChangeNotifierProvider.value(value: provider, child: const BrightStarApp()));
