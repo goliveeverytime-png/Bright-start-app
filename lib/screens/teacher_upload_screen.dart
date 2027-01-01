@@ -58,11 +58,43 @@ class _TeacherUploadScreenState extends State<TeacherUploadScreen> {
   void _addQuestion() {
     final q = TextEditingController(), a = TextEditingController(), b = TextEditingController(), c = TextEditingController(), d = TextEditingController();
     int correct = 0;
-    showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) => AlertDialog(title: const Text('Add question'), content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      TextField(controller: q, decoration: const InputDecoration(labelText: 'Question')),
-      ...[a,b,c,d].asMap().entries.map((e) => TextField(controller: e.value, decoration: InputDecoration(labelText: 'Option ${e.key + 1}'))),
-      DropdownButton<int>(value: correct, items: List.generate(4, (i) => DropdownMenuItem(value: i, child: Text('Correct option ${i + 1}'))), onChanged: (v) => refresh(() => correct = v!)),
-    ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')), FilledButton(onPressed: () { if (q.text.trim().isEmpty || [a,b,c,d].any((e) => e.text.trim().isEmpty)) return; setState(() => questions.add({'q': q.text.trim(), 'options': [a.text.trim(),b.text.trim(),c.text.trim(),d.text.trim()], 'correct': correct, 'explanation': 'Review the chapter notes for this concept.'})); Navigator.pop(ctx); }, child: const Text('Add'))]));
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, refresh) {
+            return AlertDialog(
+              title: const Text('Add question'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(controller: q, decoration: const InputDecoration(labelText: 'Question')),
+                    ...[a, b, c, d].asMap().entries.map((e) => TextField(controller: e.value, decoration: InputDecoration(labelText: 'Option ${e.key + 1}'))),
+                    DropdownButton<int>(
+                      value: correct,
+                      items: List.generate(4, (i) => DropdownMenuItem(value: i, child: Text('Correct option ${i + 1}'))),
+                      onChanged: (v) => refresh(() => correct = v!),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+                FilledButton(
+                  onPressed: () {
+                    if (q.text.trim().isEmpty || [a, b, c, d].any((e) => e.text.trim().isEmpty)) return;
+                    setState(() => questions.add({'q': q.text.trim(), 'options': [a.text.trim(), b.text.trim(), c.text.trim(), d.text.trim()], 'correct': correct, 'explanation': 'Review the chapter notes for this concept.'}));
+                    Navigator.pop(ctx);
+                  },
+                  child: const Text('Add'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
   }
   void _upload() {
     if (title.text.trim().isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please enter a title.'))); return; }

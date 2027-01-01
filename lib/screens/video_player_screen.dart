@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
-
 class VideoPlayerScreen extends StatefulWidget {
   final String title;
   final String teacher;
@@ -30,7 +29,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         Text('By ${widget.teacher}', style: TextStyle(color: Theme.of(context).hintColor)),
         const SizedBox(height: 18),
         Row(children: [Text(_time(progress), style: const TextStyle(fontSize: 12)), Expanded(child: Slider(value: progress, onChanged: (v) => setState(() => progress = v))), Text(widget.duration, style: const TextStyle(fontSize: 12))]),
-        Row(children: [const Icon(Icons.speed), const SizedBox(width: 8), const Text('Playback speed'), const Spacer(), DropdownButton<double>(value: speed, items: [0.75, 1, 1.25, 1.5, 2].map((v) => DropdownMenuItem(value: v, child: Text('${v}x'))).toList(), onChanged: (v) { if (v != null) setState(() => speed = v); })]),
+        Row(children: [const Icon(Icons.speed), const SizedBox(width: 8), const Text('Playback speed'), const Spacer(), DropdownButton<double>(value: speed, items: <double>[0.75, 1.0, 1.25, 1.5, 2.0].map((v) => DropdownMenuItem<double>(value: v, child: Text('${v}x'))).toList(), onChanged: (v) { if (v != null) setState(() => speed = v); })]),
         const SizedBox(height: 8),
         const Text('This is an interactive player-style preview. Connect a hosted lecture video to enable actual video playback.', style: TextStyle(fontSize: 12, color: Colors.grey)),
       ])),

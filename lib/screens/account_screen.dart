@@ -55,8 +55,7 @@ class AccountScreen extends StatelessWidget {
       Wrap(children: List.generate(7, (i) { final g = i + 6; return FilterChip(label: Text('$g'), selected: selected.contains(g), onSelected: (v) => refresh(() { if (app.role == 'Student') selected..clear()..add(g); else if (v) selected.add(g); else selected.remove(g); })); })),
     ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')), FilledButton(onPressed: () { app.setDisplayName(name.text); app.setBoard(board); app.setStream(stream); for (final c in app.selectedClasses.toList()) { if (!selected.contains(c)) app.toggleClass(c); } for (final c in selected) { if (!app.selectedClasses.contains(c)) app.toggleClass(c); } Navigator.pop(ctx); }, child: const Text('Save'))])));
   }
-  void _phoneFiles(BuildContext context) {
-    showDialog(context: context, builder: (ctx) => AlertDialog(title: const Text('My Phone Files • Demo'), content: SizedBox(width: 320, child: ListView(shrinkWrap: true, children: [
+  void _phoneFiles(BuildContext context) { showDialog(context: context, builder: (ctx) => AlertDialog(title: const Text('My Phone Files • Demo'), content: SizedBox(width: 320, child: ListView(shrinkWrap: true, children: [
       for (final item in [('📄','Class_Notes.pdf','PDF'),('🖼️','Science_Diagram.jpg','Photo'),('🎬','Lecture_01.mp4','Video')])
         ListTile(leading: Text(item.$1, style: const TextStyle(fontSize: 22)), title: Text(item.$2), subtitle: Text(item.$3), onTap: () { Navigator.pop(ctx); Navigator.push(context, MaterialPageRoute(builder: (_) => _LocalPreview(title: item.$2, kind: item.$3))); }),
     ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))]));
@@ -67,7 +66,21 @@ class _LocalPreview extends StatelessWidget {
   final String title, kind;
   const _LocalPreview({required this.title, required this.kind});
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(title)), body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(kind == 'PDF' ? Icons.picture_as_pdf : kind == 'Photo' ? Icons.image : Icons.video_library, size: 70, color: Theme.of(context).colorScheme.secondary), const SizedBox(height: 12), Text('$kind preview • Demo phone storage item')]))));
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(kind == 'PDF' ? Icons.picture_as_pdf : kind == 'Photo' ? Icons.image : Icons.video_library, size: 70, color: Theme.of(context).colorScheme.secondary),
+            const SizedBox(height: 12),
+            Text('$kind preview • Demo phone storage item'),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _CalculatorDialog extends StatefulWidget {

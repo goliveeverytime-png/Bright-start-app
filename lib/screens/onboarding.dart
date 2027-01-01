@@ -61,7 +61,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               DropdownButtonFormField<String>(value: app.board, dropdownColor: navy, style: const TextStyle(color: Colors.white), decoration: _input('Select board'), items: ['CBSE', 'UP Board'].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(), onChanged: (v) { if (v != null) app.setBoard(v); }),
               const SizedBox(height: 20),
               if (app.board == 'CBSE') ...[
-                const Text('Class 11–12 stream', style: TextStyle(color: gold, fontWeight: FontWeight.bold)),
+                const Text('Class 11-12 stream', style: TextStyle(color: gold, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(value: app.stream, dropdownColor: navy, style: const TextStyle(color: Colors.white), decoration: _input('Select stream'), items: ['Science', 'Commerce', 'Arts'].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(), onChanged: (v) { if (v != null) app.setStream(v); }),
                 const SizedBox(height: 16),
@@ -82,6 +82,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _choice(String title, bool selected, VoidCallback onTap, IconData icon) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(18), child: Container(padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: selected ? gold.withOpacity(.18) : Colors.white.withOpacity(.08), borderRadius: BorderRadius.circular(18), border: Border.all(color: selected ? gold : Colors.white24)), child: Row(children: [Icon(icon, color: gold, size: 28), const SizedBox(width: 16), Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)), const Spacer(), if (selected) const Icon(Icons.check_circle, color: gold)]));
+  Widget _choice(String title, bool selected, VoidCallback onTap, IconData icon) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: selected ? gold.withOpacity(.18) : Colors.white.withOpacity(.08),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: selected ? gold : Colors.white24),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: gold, size: 28),
+            const SizedBox(width: 16),
+            Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+            const Spacer(),
+            if (selected) const Icon(Icons.check_circle, color: gold),
+          ],
+        ),
+      ),
+    );
+  }
   InputDecoration _input(String hint) => InputDecoration(hintText: hint, hintStyle: const TextStyle(color: Colors.white60), filled: true, fillColor: Colors.white.withOpacity(.08), border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none));
 }
